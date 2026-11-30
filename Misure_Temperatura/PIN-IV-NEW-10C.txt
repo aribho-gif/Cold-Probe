@@ -1,0 +1,268 @@
+Setup title	I-V_LGAD
+Classic test name	"I/V Sweep"
+Test date	2026-11-19
+Test time	16:25:29
+Device ID	
+Count	17
+Flags	
+Remarks	
+Context.MainFrame	B1500A
+Channel.UnitType	SMU	SMU	SMU
+Channel.Unit	SMU1:MP	SMU2:MP	SMU4:HV
+Channel.IName	I_pad	I_GR	I_back
+Channel.VName	V1	V2	V4
+Channel.Mode	V	V	V
+Channel.Func	CONST	CONST	VAR1
+Channel.Index	
+Channel.Time	
+Measurement.Port.Unit	SMU1:MP	SMU2:MP	SMU4:HV
+Measurement.Port.SeriesResistor	NONE	NONE	NONE
+Measurement.Port.Filter	ON	ON	ON
+Measurement.Port.OutputVoltageComparison	0	0	0
+Measurement.Primary.Locus	Double
+Measurement.Primary.Scale	LINEAR
+Measurement.Primary.Start	0
+Measurement.Primary.Stop	-150
+Measurement.Primary.Step	-2
+Measurement.Primary.Compliance	2E-05
+Measurement.Primary.PowerCompliance	0
+Measurement.Aborting.Condition	"CONTINUE AT ANY"
+Measurement.PostOutput.Value	START
+Measurement.PostOutput.Retention	OFF
+Measurement.Bias.Source	0	0	0
+Measurement.Bias.Compliance	2E-05	2E-05	2E-05
+Measurement.Monitor.Unit	SMU1:MP	SMU2:MP	SMU4:HV
+Measurement.Monitor.Adc	"HR ADC"	"HR ADC"	"HS ADC"
+Measurement.Monitor.Measurement	"Compliance Side"	"Compliance Side"	"Force and Compliance Sides"
+Measurement.Monitor.RangingMode	LIMITED	LIMITED	LIMITED
+Measurement.Monitor.RangeBoundary	1nA	1nA	10nA
+Measurement.Monitor.RangeRating	"BY FULL RANGE"	"BY FULL RANGE"	"BY FULL RANGE"
+Measurement.Monitor.RangeRatingCoeff	50	50	50
+Measurement.Timing.Hold	0.5
+Measurement.Timing.Delay	0.5
+Measurement.Adc.HighSpeed.Mode	AUTO
+Measurement.Adc.HighSpeed.Coeff	1
+Measurement.Adc.HighResolution.AutoZero	OFF
+Measurement.Adc.HighResolution.Mode	AUTO
+Measurement.Adc.HighResolution.Coeff	6
+Measurement.WaitTime.Source.Coeff	1
+Measurement.WaitTime.Source.Offset	0
+Measurement.WaitTime.Monitor.Coeff	1
+Measurement.WaitTime.Monitor.Offset	0
+Output.Graph.Enabled	true
+Output.Graph.AutoScaling	false
+Output.Graph.XAxis.Data	V4
+Output.Graph.XAxis.Scale	Linear
+Output.Graph.XAxis.Left	0
+Output.Graph.XAxis.Right	-200
+Output.Graph.XAxis.RunTimeAutoScale	true
+Output.Graph.YAxis.Data	I_back	I_pad	I_GR
+Output.Graph.YAxis.Scale	Linear	Linear	Linear
+Output.Graph.YAxis.Bottom	-1E-05	-1E-05	-1E-05
+Output.Graph.YAxis.Top	1E-05	1E-05	1E-05
+Output.Graph.YAxis.Group			
+Output.Graph.YAxis.RunTimeAutoScale	true	true	true
+AutoAnalysis.Interpolation	false
+AutoAnalysis.Var2StepCount	1
+AutoAnalysis.Var2StepScript	
+AutoAnalysis.Line1.Enabled	false
+AutoAnalysis.Line1.Type	1
+AutoAnalysis.Line1.Fix	True
+AutoAnalysis.Line1.YAxis	0
+AutoAnalysis.Line1.Point1.Type	0
+AutoAnalysis.Line1.Point1.XY.X	
+AutoAnalysis.Line1.Point1.XY.Y	
+AutoAnalysis.Line1.Point1.Data.Var	
+AutoAnalysis.Line1.Point1.Data.Condition	
+AutoAnalysis.Line1.Point1.Data.Start	false
+AutoAnalysis.Line1.Point1.Data.StartVar	
+AutoAnalysis.Line1.Point1.Data.StartCondition	
+AutoAnalysis.Line1.Point2.Type	0
+AutoAnalysis.Line1.Point2.XY.X	
+AutoAnalysis.Line1.Point2.XY.Y	
+AutoAnalysis.Line1.Point2.Data.Var	
+AutoAnalysis.Line1.Point2.Data.Condition	
+AutoAnalysis.Line1.Point2.Data.Start	false
+AutoAnalysis.Line1.Point2.Data.StartVar	
+AutoAnalysis.Line1.Point2.Data.StartCondition	
+AutoAnalysis.Line1.GradientExpr	0
+AutoAnalysis.Line2.Enabled	false
+AutoAnalysis.Line2.Type	1
+AutoAnalysis.Line2.Fix	True
+AutoAnalysis.Line2.YAxis	0
+AutoAnalysis.Line2.Point1.Type	0
+AutoAnalysis.Line2.Point1.XY.X	
+AutoAnalysis.Line2.Point1.XY.Y	
+AutoAnalysis.Line2.Point1.Data.Var	
+AutoAnalysis.Line2.Point1.Data.Condition	
+AutoAnalysis.Line2.Point1.Data.Start	false
+AutoAnalysis.Line2.Point1.Data.StartVar	
+AutoAnalysis.Line2.Point1.Data.StartCondition	
+AutoAnalysis.Line2.Point2.Type	0
+AutoAnalysis.Line2.Point2.XY.X	
+AutoAnalysis.Line2.Point2.XY.Y	
+AutoAnalysis.Line2.Point2.Data.Var	
+AutoAnalysis.Line2.Point2.Data.Condition	
+AutoAnalysis.Line2.Point2.Data.Start	false
+AutoAnalysis.Line2.Point2.Data.StartVar	
+AutoAnalysis.Line2.Point2.Data.StartCondition	
+AutoAnalysis.Line2.GradientExpr	0
+AutoAnalysis.Marker.Enabled	false
+AutoAnalysis.Marker.Data.Var	
+AutoAnalysis.Marker.Data.Condition	
+AutoAnalysis.Marker.Data.Start	false
+AutoAnalysis.Marker.Data.StartVar	
+AutoAnalysis.Marker.Data.StartCondition	
+V4	I_back	I_pad	I_GR
+-0.0004	6.011E-11	3.13E-12	1.1372E-10
+-1.9998	4.1972E-10	4.6E-13	1.1293E-10
+-3.9998	6.4749E-10	5.33E-12	1.0798E-10
+-6.0004	1.08734E-09	8.92E-12	1.1371E-10
+-8.0002	3.8384E-10	1.89E-12	1.1338E-10
+-10.0002	3.582E-11	5.84E-12	1.1093E-10
+-12.0002	2.52E-12	3.64E-12	1.0104E-10
+-14.0002	5.6783E-10	9.91E-12	1.1114E-10
+-16	4.4602E-10	5.16E-12	1.1167E-10
+-17.9998	-3.9495E-10	7.22E-12	1.1136E-10
+-20	7.5633E-10	3.48E-12	1.1253E-10
+-22.0002	8.5939E-10	8.75E-12	1.1095E-10
+-23.9998	9.9234E-10	2.31E-12	1.0944E-10
+-25.9998	-1.4763E-10	7.53E-12	1.1566E-10
+-28.0004	4.0518E-10	3.54E-12	1.1283E-10
+-30.0004	1.18982E-09	4.93E-12	1.1246E-10
+-32.0002	-2.4379E-10	7.44E-12	1.1509E-10
+-34.0002	6.4823E-10	1.87E-12	1.1422E-10
+-35.9996	4.8972E-10	5.44E-12	1.1507E-10
+-38.0002	3.3878E-10	6.09E-12	1.1542E-10
+-40	2.9403E-10	6.48E-12	1.0573E-10
+-42.0002	1.02538E-09	3.3E-12	1.1546E-10
+-44	5.3834E-10	3.43E-12	1.2029E-10
+-46.0004	8.6703E-10	5.28E-12	1.0965E-10
+-48	1.09298E-09	6.92E-12	1.1901E-10
+-49.9998	1.2568E-10	6.23E-12	1.1579E-10
+-52.0002	8.6694E-10	4.21E-12	1.1256E-10
+-53.9998	9.3354E-10	4.77E-12	1.1699E-10
+-56.0004	1.13048E-09	6.18E-12	1.1253E-10
+-58.0002	1.0977E-09	3.54E-12	1.1514E-10
+-59.9998	2.921E-10	1.1E-13	1.1672E-10
+-62.0002	-2.6831E-10	4.7E-12	1.1863E-10
+-63.9998	5.838E-10	3.38E-12	1.1942E-10
+-66	-4.8433E-10	4E-12	1.1652E-10
+-68.0004	1.1547E-09	8.43E-12	1.1227E-10
+-69.9996	1.998E-10	3.67E-12	1.1313E-10
+-71.9998	2.3869E-10	6.72E-12	1.1164E-10
+-74.0002	7.0975E-10	8.53E-12	1.1224E-10
+-76.0002	9.9901E-10	9.99E-12	1.1068E-10
+-78.0004	4.0893E-10	2.98E-12	1.1686E-10
+-79.9996	3.5295E-10	7.39E-12	1.1448E-10
+-82	1.02171E-09	5.79E-12	1.2457E-10
+-84.0002	-3.0989E-10	4.61E-12	1.2537E-10
+-85.9998	-4.5968E-10	-3.89E-12	1.1988E-10
+-87.9998	9.7688E-10	2.79E-12	1.2062E-10
+-90	6.4574E-10	9.08E-12	1.2256E-10
+-92	1.07207E-09	5.46E-12	1.2291E-10
+-93.9998	1.1517E-10	6.84E-12	1.2261E-10
+-96.0002	-1.445E-11	6.22E-12	1.2424E-10
+-98	9.6945E-10	6.42E-12	1.2241E-10
+-99.9998	1.06992E-09	5.4E-12	1.1494E-10
+-101.9998	1.0997E-10	1.104E-11	1.2651E-10
+-103.9998	-2.2527E-10	6.4E-12	1.2627E-10
+-105.9998	3.4265E-10	3.97E-12	1.2782E-10
+-107.9998	2.1184E-10	6.43E-12	1.2674E-10
+-109.9998	2.7058E-10	4.18E-12	1.2614E-10
+-112.0002	6.7126E-10	8.5E-12	1.2963E-10
+-114.0002	-6.871E-11	6.7E-12	1.3158E-10
+-116.0002	2.7452E-10	4.8E-12	1.3465E-10
+-118	1.00825E-09	6.42E-12	1.3003E-10
+-120	6.6972E-10	8.72E-12	1.3507E-10
+-122.0004	6.4945E-10	4.28E-12	1.3747E-10
+-124.0004	1.24098E-09	9.65E-12	1.3517E-10
+-126.0004	1.20481E-09	8.03E-12	1.4235E-10
+-127.9998	4.2017E-10	8.41E-12	1.3851E-10
+-130	1.1116E-10	6.41E-12	1.4443E-10
+-131.9998	3.0716E-10	8.64E-12	1.4528E-10
+-134.0002	1.18419E-09	6.74E-12	1.4104E-10
+-135.9998	6.1939E-10	5.23E-12	1.4032E-10
+-137.9998	1.05484E-09	1.063E-11	1.2852E-10
+-140.0002	2.3055E-10	6.02E-12	1.3647E-10
+-142.0002	6.341E-11	1.109E-11	1.3392E-10
+-143.9998	5.9333E-10	1.061E-11	1.4422E-10
+-145.9998	-1.727E-11	9.23E-12	1.4992E-10
+-148.0004	1.17252E-09	6.62E-12	1.3941E-10
+-150.0002	-3.7416E-10	8.07E-12	1.4155E-10
+-150.0004	-2.803E-11	7.55E-12	1.5588E-10
+-148	-6.73E-12	8.35E-12	1.6002E-10
+-145.9998	2.2849E-10	1.231E-11	2.1E-11
+-143.9998	4.5198E-10	1.224E-11	4.6916E-10
+-142.0002	7.2631E-10	5.4E-12	1.3714E-10
+-140	-2.5273E-10	8.27E-12	1.4637E-10
+-137.9996	-1.505E-11	1.237E-11	1.2267E-10
+-135.9998	5.2534E-10	1.133E-11	1.3628E-10
+-134.0006	1.21419E-09	4.9E-12	1.4449E-10
+-132.0002	1.10293E-09	1.768E-11	1.964E-11
+-129.9998	1.2661E-10	8.71E-12	1.4186E-10
+-127.9996	-1.1868E-10	7.37E-12	1.2007E-10
+-126.0002	1.12606E-09	7.2E-12	1.602E-10
+-124.0004	1.02484E-09	8.15E-12	1.5043E-10
+-122.0002	4.937E-11	6.53E-12	1.3677E-10
+-120.0002	1.10703E-09	5.3E-12	1.2283E-10
+-118	6.014E-11	6.34E-12	1.2205E-10
+-115.9996	1.642E-11	9.03E-12	1.3214E-10
+-114.0004	1.19208E-09	6.77E-12	1.2768E-10
+-112.0002	5.8662E-10	2.86E-12	1.2859E-10
+-110.0002	1.01294E-09	5.78E-12	1.0127E-10
+-107.9998	4.9296E-10	2.84E-12	2.2661E-10
+-106.0004	6.8496E-10	3.35E-12	1.2317E-10
+-104	7.5365E-10	6.4E-12	1.2145E-10
+-101.9998	3.3015E-10	4.54E-12	1.3528E-10
+-99.9998	4.0598E-10	7.48E-12	1.3066E-10
+-97.9996	1.7981E-10	4.52E-12	8.518E-11
+-96.0004	1.22334E-09	6.11E-12	1.1148E-10
+-94.0002	1.14372E-09	8.66E-12	1.07E-10
+-91.9998	5.395E-11	5.8E-12	1.2501E-10
+-90.0002	8.6909E-10	4.7E-12	1.3211E-10
+-88	1.04113E-09	2.83E-12	1.316E-10
+-86	9.8215E-10	4.34E-12	1.2042E-10
+-83.9998	-6.908E-11	1.9E-12	7.317E-11
+-82.0008	1.33871E-09	7.86E-12	1.0942E-10
+-79.9998	-2.865E-10	8.54E-12	1.2206E-10
+-77.9996	1.231E-11	3.99E-12	1.1524E-10
+-76.0002	2.26E-11	9.57E-12	1.1403E-10
+-73.9996	-1.723E-11	5.25E-12	1.0362E-10
+-71.9998	9.606E-11	4.67E-12	1.1603E-10
+-70.0004	1.22088E-09	3.28E-12	1.2539E-10
+-68	1.00583E-09	8.39E-12	1.2169E-10
+-65.9998	2.3835E-10	5.8E-12	1.2349E-10
+-63.9998	1.5497E-10	5.47E-12	1.916E-11
+-62.0002	-1.5604E-10	5.82E-12	9.618E-11
+-60.0002	7.9017E-10	3.69E-12	1.167E-10
+-58	9.5809E-10	1.196E-11	1.1625E-10
+-56	1.08791E-09	1.035E-11	4.0098E-10
+-53.9994	-6.7929E-10	5.68E-12	1.4159E-10
+-52.0004	6.6114E-10	7.76E-12	1.1286E-10
+-50.0002	1.10427E-09	6.56E-12	1.217E-10
+-48.0002	4.0463E-10	4.93E-12	1.1415E-10
+-46.0002	6.609E-10	6.92E-12	1.1253E-10
+-43.9998	6.0441E-10	3.47E-12	1.0337E-10
+-41.9998	3.265E-10	2.25E-12	1.2961E-10
+-40.0002	6.304E-10	2.83E-12	1.163E-10
+-38.0002	1.2295E-10	8.18E-12	1.0962E-10
+-35.9998	5.8889E-10	4.91E-12	1.135E-10
+-34.0002	4.8567E-10	7.79E-12	1.1004E-10
+-32	1.0265E-09	5.93E-12	1.0231E-10
+-30.0002	8.6188E-10	2.82E-12	1.126E-10
+-28	1.0693E-09	-2.6E-13	1.0585E-10
+-25.9998	-1.3836E-10	4.88E-12	1.0652E-10
+-23.9998	7.1128E-10	5.6E-12	1.1325E-10
+-21.9998	9.133E-10	4.77E-12	1.1501E-10
+-20.0002	5.6259E-10	6.58E-12	1.3546E-10
+-17.9996	-2.45E-10	7.44E-12	6.948E-11
+-15.9998	1.07267E-09	3.67E-12	1.0137E-10
+-13.9998	4.994E-11	3.74E-12	1.1165E-10
+-12.0002	6.0874E-10	4.14E-12	1.0898E-10
+-10	6.7741E-10	2.42E-12	1.1994E-10
+-7.9998	6.5664E-10	2.52E-12	1.1371E-10
+-5.9996	5.3588E-10	3.9E-12	1.1275E-10
+-4	9.5238E-10	6.7E-13	1.2031E-10
+-2	5.7095E-10	2.51E-12	1.181E-10
+0.0002	1.5906E-10	6.404E-11	2.059E-11
