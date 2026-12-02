@@ -6,6 +6,7 @@
 //ROOT:
 #include "TGraph.h"
 #include "TGraphErrors.h"
+#include "TFitResult.h"
 #include "TH1D.h"
 #include "TH1F.h"
 #include "TMath.h"
@@ -18,7 +19,7 @@ using namespace std;
 
 void cv_scan(){
 
-    ifstream infile("Misure_Capacità/LGAD-CV-15e14+25C.txt");
+    ifstream infile("Misure_Temperatura/PIN-CV-NEW+25C.txt");
 
     double a, b, e, d;
     string row;
@@ -78,6 +79,55 @@ void cv_scan(){
     canv->cd(2);
     gPad->SetGrid();
     g2->Draw("AP");
+
+
+    //Adesso possiamo fare i fit lineari e dall'intersezione ricavare la tensione di svuotamento
+    TF1 *f_salita = new TF1("f_salita", "pol1", 2., 5.5);
+    TF1 *f_plateau = new TF1("f_plateau", "pol1", 10., 20.);
+
+    f_salita->SetLineColor(kBlue);
+    f_plateau->SetLineColor(kMagenta);
+
+    g2->Fit(f_salita, "R");
+    g2->Fit(f_plateau, "R+");
+
+    //Parametri
+    double q1 = f_salita->GetParameter(0);
+    double m1 = f_salita->GetParameter(1);
+    double q2 = f_plateau->GetParameter(0);
+    double m2 = f_plateau->GetParameter(1);
+
+    //Errori
+    double sig_q1 = f_salita->GetParError(0);
+    double sig_m1 = f_salita->GetParError(1);
+    double sig_q2 = f_plateau->GetParError(0);
+    double sig_m2 = f_plateau->GetParError(1);
+    double chi2_salita = f_salita->GetChisquare();
+    double chi2_plateau = f_plateau->GetChisquare();
+    double df_salita = f_salita->GetNDF();
+    double df_plateau = f_plateau->GetNDF();
+
+    cout << "---------SALITA----------" << endl;
+    cout << "q1 = " << q1 << " +- " << sig_q1 << endl;
+    cout << "m1 = " << m1 << " +- " << sig_m1 << endl;
+    cout << "CHI2/NDF = " << chi2_salita << "/" << df_salita << endl;
+    cout << "---------PLATEAU----------" << endl;
+    cout << "q2 = " << q2 << " +- " << sig_q2 << endl;
+    cout << "m2 = " << m2 << " +- " << sig_m2 << endl;
+    cout << "CHI2/NDF = " << chi2_plateau << "/" << df_plateau << endl;
+
+
+    //covarianze: parametri dello stesso fit sono correlati, tutti gli altri no e dunque le covarianze sono nulle!
+    TFitResultPtr r1 = g2->Fit(f_salita, "RS");
+    TFitResultPtr r2 = g2->Fit(f_plateau, "RS+");
+    double cov1 = r1->CovMatrix(0, 1);   // cov(q1, m1)
+    double cov2 = r2->CovMatrix(0, 1);   // cov(q2, m2)
+
+
+    double V_dep = (q2 - q1)/(m1 - m2);
+    double sig_Vdep = sqrt(((q2-q1)*(q2-q1))/((m1-m2)*(m1-m2)*(m1-m2)*(m1-m2))*(sig_m1*sig_m1+sig_m2*sig_m2) + 1/((m1-m2)*(m1-m2))*(sig_q1*sig_q1+sig_q2*sig_q2) + 2*(q2-q1)/((m1-m2)*(m1-m2)*(m1-m2))*(cov1+cov2));
+
+    cout << "V_dep = " << V_dep << " +- " << sig_Vdep << endl;
 
     infile.close();
 }
