@@ -19,7 +19,7 @@ using namespace std;
 
 void cv_scan(){
 
-    ifstream infile("Misure_Temperatura/PIN-CV-NEW+25C.txt");
+    ifstream infile("Misure_Capacità/LGAD-CV-15e14+25C.txt");
 
     double a, b, e, d;
     string row;
@@ -66,8 +66,8 @@ void cv_scan(){
     g2->SetTitle("Caratteristica V-1/C^{2}; V [V]; 1/C^{2} [pF^{-2}]");
     g2->SetMarkerStyle(20);
     g2->SetMarkerSize(1.0);
-    g2->SetMarkerColor(kRed);
-    g2->SetLineColor(kRed);
+    g2->SetMarkerColor(kBlack);
+    g2->SetLineColor(kBlack);
 
     TCanvas *canv = new TCanvas("canv", "Caratteristica C-V", 1000, 1000);
     canv->Divide(1,2);
@@ -82,30 +82,50 @@ void cv_scan(){
 
 
     //Adesso possiamo fare i fit lineari e dall'intersezione ricavare la tensione di svuotamento
-    TF1 *f_salita = new TF1("f_salita", "pol1", 2., 5.5);
-    TF1 *f_plateau = new TF1("f_plateau", "pol1", 10., 20.);
+    TF1 *f_salita = new TF1("f_salita", "pol1", 28., 31.5);
+    //Per LGAD NEW: da 24 a 28
+    //Per LGAD 8e14: da 25 a 27.5
+    //Per LGAD 15e14: da 28 a 32
+    TF1 *f_plateau = new TF1("f_plateau", "pol1", 48., 60.);
+    //Per LGAD NEW: da 33 a 40
+    //Per LGAD 8e14: da 40 a 50
+    //Per LGAD 15e14: da 48 a 60
+    TF1 *f_lgad = new TF1("f_lgad", "pol1", 21., 26.);
+    //Per LGAD NEW: da 0 a 22
+    //Per LGAD 8e14: da 18 a 21
+    //Per LGAD 15e14: da 21 a 26
+
 
     f_salita->SetLineColor(kBlue);
     f_plateau->SetLineColor(kMagenta);
+    f_lgad->SetLineColor(kRed);
 
     g2->Fit(f_salita, "R");
     g2->Fit(f_plateau, "R+");
+    g2->Fit(f_lgad, "R+");
 
     //Parametri
     double q1 = f_salita->GetParameter(0);
     double m1 = f_salita->GetParameter(1);
     double q2 = f_plateau->GetParameter(0);
     double m2 = f_plateau->GetParameter(1);
+    //Per gli LGAD si aggiungono i parametri del terzo fit (la prima retta orizzontale)
+    double q3 = f_lgad->GetParameter(0);
+    double m3 = f_lgad->GetParameter(1);
 
     //Errori
     double sig_q1 = f_salita->GetParError(0);
     double sig_m1 = f_salita->GetParError(1);
     double sig_q2 = f_plateau->GetParError(0);
     double sig_m2 = f_plateau->GetParError(1);
+    double sig_q3 = f_lgad->GetParError(0);
+    double sig_m3 = f_lgad->GetParError(1);
     double chi2_salita = f_salita->GetChisquare();
     double chi2_plateau = f_plateau->GetChisquare();
+    double chi2_lgad = f_lgad->GetChisquare();
     double df_salita = f_salita->GetNDF();
     double df_plateau = f_plateau->GetNDF();
+    double df_lgad = f_lgad->GetNDF();
 
     cout << "---------SALITA----------" << endl;
     cout << "q1 = " << q1 << " +- " << sig_q1 << endl;
@@ -115,19 +135,29 @@ void cv_scan(){
     cout << "q2 = " << q2 << " +- " << sig_q2 << endl;
     cout << "m2 = " << m2 << " +- " << sig_m2 << endl;
     cout << "CHI2/NDF = " << chi2_plateau << "/" << df_plateau << endl;
-
+    cout << "---------LGAD----------" << endl;
+    cout << "q3 = " << q3 << " +- " << sig_q3 << endl;
+    cout << "m3 = " << m3 << " +- " << sig_m3 << endl;
+    cout << "CHI2/NDF = " << chi2_lgad << "/" << df_lgad << endl;
 
     //covarianze: parametri dello stesso fit sono correlati, tutti gli altri no e dunque le covarianze sono nulle!
     TFitResultPtr r1 = g2->Fit(f_salita, "RS");
     TFitResultPtr r2 = g2->Fit(f_plateau, "RS+");
+    TFitResultPtr r3 = g2->Fit(f_lgad, "RS+");
     double cov1 = r1->CovMatrix(0, 1);   // cov(q1, m1)
     double cov2 = r2->CovMatrix(0, 1);   // cov(q2, m2)
+    double cov3 = r3->CovMatrix(0, 1);   // cov(q3, m3)
 
 
     double V_dep = (q2 - q1)/(m1 - m2);
     double sig_Vdep = sqrt(((q2-q1)*(q2-q1))/((m1-m2)*(m1-m2)*(m1-m2)*(m1-m2))*(sig_m1*sig_m1+sig_m2*sig_m2) + 1/((m1-m2)*(m1-m2))*(sig_q1*sig_q1+sig_q2*sig_q2) + 2*(q2-q1)/((m1-m2)*(m1-m2)*(m1-m2))*(cov1+cov2));
 
+    double V_gl = (q3 - q1)/(m1 - m3);
+    double sig_Vgl = sqrt(((q3-q1)*(q3-q1))/((m1-m3)*(m1-m3)*(m1-m3)*(m1-m3))*(sig_m1*sig_m1+sig_m3*sig_m3) + 1/((m1-m3)*(m1-m3))*(sig_q1*sig_q1+sig_q3*sig_q3) + 2*(q3-q1)/((m1-m3)*(m1-m3)*(m1-m3))*(cov1+cov3));;
+
+
     cout << "V_dep = " << V_dep << " +- " << sig_Vdep << endl;
+    cout << "V_gl = " << V_gl << " +- " << sig_Vgl << endl;
 
     infile.close();
 }
