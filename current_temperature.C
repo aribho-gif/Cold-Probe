@@ -3,12 +3,14 @@
 #include <vector>
 #include <string>
 #include <cmath>
+#include <algorithm>
 //ROOT:
 #include "TGraphErrors.h"
 #include "TMultiGraph.h"
 #include "TLegend.h"
 #include "TCanvas.h"
 #include "TAxis.h"
+#include "TF1.h"
 
 using namespace std;
 
@@ -26,7 +28,7 @@ void leggi_file(const string& nome, vector<double>& v_med, vector<double>& i_med
     double a, b, e, d;
     while (infile >> a >> b >> e >> d){
         v.push_back(-a);
-        i.push_back(e*1e6);   // corrente in pA
+        i.push_back(e*1e6);   // corrente in uA
     }
     infile.close();
 
@@ -59,39 +61,65 @@ void leggi_file(const string& nome, vector<double>& v_med, vector<double>& i_med
 void current_temperature(){
 
     const int NT = 5;
-    string files[NT] = {"Misure_Temperatura/PIN-IV-15e14+25.txt",
-                        "Misure_Temperatura/PIN-IV-15E14+10C.txt",
-                        "Misure_Temperatura/PIN-IV-15e14+0.txt",
-                        "Misure_Temperatura/PIN-IV-15e14-10C.txt",
-                        "Misure_Temperatura/PIN-IV-15e14-25.txt"};
+    string files[NT] = {"Misure_Temperatura/PIN-IV-NEW+25C.txt",
+                        "Misure_Temperatura/PIN-IV-NEW+10C.txt",
+                        "Misure_Temperatura/PIN-IV-NEW+0C.txt",
+                        "Misure_Temperatura/PIN-IV-NEW-10C.txt",
+                        "Misure_Temperatura/PIN-IV-NEW-25C.txt"};
 
-    double temperature[5] = {298.15, 283.15, 273.15, 263.15, 248.15};
-    double sig_temp[5] = {0.1, 0.1, 0.1, 0.1, 0.1};
+    double temperatures[5] = {298.15, 283.15, 273.15, 263.15, 248.15};
+    double sigT = 0.1;
+    vector<double> x_series, sig_x_series;
+    for (int k=0; k<5; k++){
+        x_series.push_back(1000./temperatures[k]);
+        double x_err = 1000. * (1/(temperatures[k]*temperatures[k])*sigT);
+        sig_x_series.push_back(x_err);
+    }
+    
+    vector<double> y_series, sig_y_series;
+    const int k = 18;
+    //PIN NEW: k=19
+    //PIN 1e14: k=12
+    //PIN 8e14: k=30
+    //PIN 15e14: k=10 ma tanto fa schifo ovunque
 
-    const int k = 54;
+    //UPDATE: k=18 per TUTTI I PIN
     vector<double> i_dep, sig_i_dep;
     for (int t = 0; t < NT; t++){
         vector<double> v_med, i_med, sig_v_med, sig_i_med;
         leggi_file(files[t], v_med, i_med, sig_v_med, sig_i_med);
         i_dep.push_back(i_med[k]);
         sig_i_dep.push_back(sig_i_med[k]);
+        y_series.push_back(log(i_dep[t]/(temperatures[t]*temperatures[t])));
+        sig_y_series.push_back(sig_i_dep[t]/i_dep[t]);
     }
 
-    TGraphErrors *g1 = new TGraphErrors(NT, temperature, i_dep.data(), sig_temp, sig_i_dep.data());
-    g1->SetTitle("Caratteristica I-T; T [K]; I_{pad} [#muA]");
+    TGraphErrors *g1 = new TGraphErrors(NT, x_series.data(), y_series.data(), sig_x_series.data(), sig_y_series.data());
+    g1->SetTitle("Caratteristica I-T; 1000/T [1/K]; ln(I/T^{2}) [u.a.]");
     g1->SetMarkerStyle(20);
     g1->SetMarkerSize(1.0);
-    g1->SetMarkerColor(kOrange);
-    g1->SetLineColor(kOrange);
-
-    //Fit
-    TF1 *f1 = new TF1("f1", "[0]*x*x*exp(-[1]/(2*8.617333262e-5*x))", 240., 305.);
-    const double kB = 8.617333262e-5;
-    double A0 = i_dep[0] / (temperature[0]*temperature[0]*exp(-1.2/(2*kB*temperature[0])));
-    f1->SetParameters(A0, 1.2);
-    g1->Fit(f1, "RS");
+    g1->SetMarkerColor(kGreen);
+    g1->SetLineColor(kGreen);
 
     TCanvas *canv = new TCanvas("canv", "Andamento I-T", 800, 600);
     canv->SetGrid();
     g1->Draw("AP");
+
+
+    //Fit
+    double xmin = *min_element(x_series.begin(), x_series.end());
+    double xmax = *max_element(x_series.begin(), x_series.end());
+
+    TF1 *f1 = new TF1("f1", "pol1", xmin, xmax); //[0] è q, [1] è m
+    const double kB = 8.617333262e-5;
+    g1->Fit(f1, "RS");
+
+    double slope = f1->GetParameter(1);
+    double sig_slope = f1->GetParError(1);
+    double Eg_eff = -2 * slope * kB * 1000; 
+    double sig_Eg_eff = abs(2*sig_slope*kB);
+
+    cout << "=========================" << endl;
+    cout << "Eg_eff = " << Eg_eff << " +- " << sig_Eg_eff << endl;
+    cout << "=========================" << endl;
 }
